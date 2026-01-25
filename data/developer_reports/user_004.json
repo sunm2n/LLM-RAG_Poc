@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "name": "EcoTracker",
+    "summary": "개인 탄소 발자국 추적 및 감축 목표 관리 앱",
+    "role": "Mobile App Developer",
+    "duration_months": 5
+  },
+  "tech_stack": {
+    "languages": ["Kotlin", "TypeScript"],
+    "frameworks": ["Android Jetpack Compose", "Node.js", "Express.js"],
+    "databases": ["MongoDB", "Room Database"],
+    "tools": ["Firebase", "Google Cloud Platform", "Figma"]
+  },
+  "key_implementations": [
+    {
+      "title": "교통수단 기반 탄소 계산",
+      "description": "GPS 데이터를 활용하여 사용자의 이동 수단(자동차, 대중교통, 도보)을 자동으로 감지하고 탄소 배출량을 계산하는 기능을 개발했습니다.",
+      "technologies": ["Kotlin", "Google Location API", "TensorFlow Lite"]
+    },
+    {
+      "title": "Jetpack Compose UI 개발",
+      "description": "최신 선언형 UI 프레임워크인 Jetpack Compose를 활용하여 직관적이고 반응형 UI를 구현했습니다.",
+      "technologies": ["Jetpack Compose", "Material Design 3"]
+    },
+    {
+      "title": "소셜 챌린지 시스템",
+      "description": "친구들과 탄소 감축 목표를 공유하고 경쟁할 수 있는 소셜 기능을 개발했습니다.",
+      "technologies": ["Firebase Realtime Database", "Cloud Functions"]
+    }
+  ],
+  "ai_evaluation": {
+    "recommendations": [
+      "모바일 앱 개발",
+      "환경 기술 서비스",
+      "위치 기반 서비스",
+      "안드로이드 개발"
+    ],
+    "strengths": [
+      "Kotlin 및 Jetpack Compose 숙련도",
+      "모바일 센서 활용 경험",
+      "Firebase 생태계 활용 능력"
+    ],
+    "growth_areas": [
+      "iOS 개발 경험",
+      "서버 개발 심화 학습"
+    ]
+  },
+  "additional_notes": "Google Play 스토어에 출시하여 5,000회 이상의 다운로드를 달성했습니다."
+}

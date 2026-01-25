@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "name": "MediConnect",
+    "summary": "병원-환자 간 의료 기록 공유 및 예약 관리 플랫폼",
+    "role": "Backend Developer",
+    "duration_months": 7
+  },
+  "tech_stack": {
+    "languages": ["Java 17", "TypeScript"],
+    "frameworks": ["Spring Boot 3.2", "Spring WebFlux", "NestJS"],
+    "databases": ["PostgreSQL", "MongoDB", "Redis"],
+    "tools": ["Docker", "Kubernetes", "AWS", "Terraform"]
+  },
+  "key_implementations": [
+    {
+      "title": "의료 기록 암호화 시스템",
+      "description": "환자의 민감한 의료 기록을 AES-256으로 암호화하여 저장하고, 권한이 있는 의료진만 복호화할 수 있는 보안 시스템을 구축했습니다.",
+      "technologies": ["Spring Security", "JPA", "AES-256"]
+    },
+    {
+      "title": "병원 예약 시스템",
+      "description": "실시간 병원 예약 현황을 관리하고, 동시 예약 충돌을 방지하는 분산 락 메커니즘을 구현했습니다.",
+      "technologies": ["Spring WebFlux", "Redis", "Redisson"]
+    },
+    {
+      "title": "FHIR 표준 기반 데이터 변환",
+      "description": "다양한 병원의 의료 데이터를 FHIR(Fast Healthcare Interoperability Resources) 표준으로 변환하는 어댑터를 개발했습니다.",
+      "technologies": ["HAPI FHIR", "Spring Boot"]
+    }
+  ],
+  "ai_evaluation": {
+    "recommendations": [
+      "헬스케어 플랫폼",
+      "보안 중심 서비스",
+      "데이터 표준화 시스템",
+      "예약 관리 시스템"
+    ],
+    "strengths": [
+      "의료 데이터 보안 구현 능력",
+      "Spring WebFlux 비동기 프로그래밍",
+      "분산 시스템 설계 경험"
+    ],
+    "growth_areas": [
+      "프론트엔드 개발 경험",
+      "클라우드 네이티브 아키텍처 심화"
+    ]
+  },
+  "additional_notes": "HIPAA 규정을 준수하며 실제 클리닉 3곳에서 파일럿 테스트를 진행했습니다."
+}

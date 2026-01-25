@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "name": "SmartFarm IoT 시스템",
+    "summary": "스마트팜 환경 모니터링 및 자동화 제어 시스템",
+    "role": "IoT Backend Developer",
+    "duration_months": 4
+  },
+  "tech_stack": {
+    "languages": ["Go", "Python 3.10"],
+    "frameworks": ["Gin", "gRPC", "FastAPI"],
+    "databases": ["InfluxDB", "PostgreSQL"],
+    "tools": ["Docker", "Kubernetes", "Grafana", "Prometheus"]
+  },
+  "key_implementations": [
+    {
+      "title": "IoT 센서 데이터 수집 파이프라인",
+      "description": "온도, 습도, 토양 수분 등 다양한 센서 데이터를 실시간으로 수집하고 InfluxDB에 저장하는 고성능 데이터 파이프라인을 구축했습니다.",
+      "technologies": ["Go", "MQTT", "InfluxDB"]
+    },
+    {
+      "title": "자동 제어 알고리즘",
+      "description": "센서 데이터를 분석하여 물 공급, 환기, 조명을 자동으로 제어하는 알고리즘을 개발했습니다.",
+      "technologies": ["Python", "FastAPI", "MQTT"]
+    },
+    {
+      "title": "gRPC 기반 마이크로서비스",
+      "description": "센서 데이터 수집, 분석, 제어 각 도메인을 gRPC 마이크로서비스로 분리하여 확장 가능한 아키텍처를 구축했습니다.",
+      "technologies": ["Go", "gRPC", "Protocol Buffers"]
+    }
+  ],
+  "ai_evaluation": {
+    "recommendations": [
+      "IoT 플랫폼",
+      "실시간 데이터 처리 시스템",
+      "마이크로서비스 아키텍처",
+      "모니터링 시스템"
+    ],
+    "strengths": [
+      "Go 언어 숙련도",
+      "시계열 데이터 처리 경험",
+      "gRPC 및 MSA 구축 능력"
+    ],
+    "growth_areas": [
+      "프론트엔드 개발 경험",
+      "머신러닝 모델 적용"
+    ]
+  },
+  "additional_notes": "실제 농장에 시스템을 배포하여 물 사용량 30% 절감 효과를 달성했습니다."
+}

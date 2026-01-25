@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "name": "투명지",
+    "summary": "동아리 재정 관리 시스템으로 수입/지출 관리 및 예산 집행 관리 기능을 제공합니다.",
+    "role": "Backend Developer",
+    "duration_months": 3
+  },
+  "tech_stack": {
+    "languages": ["Java 17"],
+    "frameworks": ["Spring Boot 3.2", "Spring Security", "Spring Data JPA"],
+    "databases": ["PostgreSQL", "Redis"],
+    "tools": ["Docker", "GitHub Actions", "AWS EC2"]
+  },
+  "key_implementations": [
+    {
+      "title": "토스뱅크 API 자동 검증",
+      "description": "토스뱅크 API와 연동하여 거래 내역을 자동으로 조회하고, 수기 입력된 지출 내역과 매칭하여 검증하는 로직을 구현했습니다.",
+      "technologies": ["Spring WebClient", "토스뱅크 Open API"]
+    },
+    {
+      "title": "예산 집행 알림 시스템",
+      "description": "예산 대비 실제 지출이 80%를 초과하면 관리자에게 자동으로 알림을 전송하는 배치 작업을 구현했습니다.",
+      "technologies": ["Spring Batch", "PostgreSQL"]
+    },
+    {
+      "title": "JWT 기반 인증/인가",
+      "description": "Spring Security와 JWT를 사용하여 사용자 인증 및 역할 기반 권한 관리 시스템을 구축했습니다.",
+      "technologies": ["Spring Security", "JWT", "Redis"]
+    }
+  ],
+  "ai_evaluation": {
+    "recommendations": [
+      "금융/결제 서비스",
+      "외부 API 연동 시스템",
+      "재정 관리 플랫폼",
+      "백엔드 개발"
+    ],
+    "strengths": [
+      "외부 API 연동 경험",
+      "Spring Boot 생태계 숙련도",
+      "보안 및 인증 구현 능력"
+    ],
+    "growth_areas": [
+      "대규모 트래픽 처리 경험",
+      "MSA 아키텍처 이해"
+    ]
+  },
+  "additional_notes": "동아리 재정 투명성을 높이기 위해 실제 사용되는 서비스를 개발했으며, 50명 이상의 동아리 회원이 사용 중입니다."
+}

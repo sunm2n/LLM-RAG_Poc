@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "name": "클래스메이트",
+    "summary": "대학생을 위한 강의 평가 및 시간표 관리 플랫폼",
+    "role": "Full Stack Developer",
+    "duration_months": 6
+  },
+  "tech_stack": {
+    "languages": ["Python 3.11", "JavaScript"],
+    "frameworks": ["Django 4.2", "React 18", "Django REST Framework"],
+    "databases": ["MySQL", "MongoDB"],
+    "tools": ["Docker", "Nginx", "AWS S3", "CloudFront"]
+  },
+  "key_implementations": [
+    {
+      "title": "강의 평가 추천 시스템",
+      "description": "사용자의 과거 평가 데이터와 유사한 학생들의 평가를 분석하여 맞춤형 강의를 추천하는 협업 필터링 시스템을 구현했습니다.",
+      "technologies": ["Python", "scikit-learn", "pandas"]
+    },
+    {
+      "title": "실시간 시간표 공유 기능",
+      "description": "WebSocket을 활용하여 친구들과 시간표를 실시간으로 공유하고 공강 시간을 찾는 기능을 개발했습니다.",
+      "technologies": ["Django Channels", "Redis", "WebSocket"]
+    },
+    {
+      "title": "강의 평가 텍스트 분석",
+      "description": "자연어 처리를 통해 강의 평가 텍스트에서 키워드를 추출하고 긍정/부정 감성을 분석하는 기능을 구현했습니다.",
+      "technologies": ["KoNLPy", "BERT", "Hugging Face Transformers"]
+    }
+  ],
+  "ai_evaluation": {
+    "recommendations": [
+      "교육 플랫폼",
+      "추천 시스템",
+      "데이터 분석 서비스",
+      "풀스택 개발"
+    ],
+    "strengths": [
+      "머신러닝 및 NLP 활용 능력",
+      "웹소켓 실시간 통신 경험",
+      "Django 생태계 숙련도"
+    ],
+    "growth_areas": [
+      "프론트엔드 UI/UX 디자인",
+      "대규모 데이터 처리 최적화"
+    ]
+  },
+  "additional_notes": "학교 커뮤니티에서 1,000명 이상의 사용자를 확보하여 실제 강의 선택에 도움을 주고 있습니다."
+}
