@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Recommendation System - Test Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .result.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .developer-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+
+        .developer-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .project-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+        }
+
+        .slider-value {
+            min-width: 50px;
+            text-align: center;
+            font-weight: 600;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Developer Recommendation System - V2 Test</h1>
+
+        <!-- 1. 프로젝트 생성 -->
+        <div class="card">
+            <h2>1. 프로젝트 생성</h2>
+            <div class="input-group">
+                <label>프로젝트 이름</label>
+                <input type="text" id="projectName" value="금융 결제 시스템" placeholder="예: 금융 결제 시스템">
+            </div>
+            <div class="input-group">
+                <label>프로젝트 설명</label>
+                <textarea id="projectDescription" placeholder="예: 토스페이먼츠 연동 및 결제 처리 로직 구현. 트랜잭션 관리 및 데이터 무결성 중요.">토스페이먼츠 연동 및 결제 처리 로직 구현. 트랜잭션 관리 및 데이터 무결성 중요.</textarea>
+            </div>
+            <div class="input-group">
+                <label>예상 기간 (개월)</label>
+                <input type="number" id="projectDuration" value="6" min="1" max="24">
+            </div>
+            <button onclick="createProject()">프로젝트 생성</button>
+            <div id="createProjectResult"></div>
+        </div>
+
+        <!-- 2. 개발자 데이터 재수집 -->
+        <div class="card">
+            <h2>2. 개발자 데이터 재수집 (V2 임베딩)</h2>
+            <div class="input-group">
+                <label>개발자 보고서 폴더 경로</label>
+                <input type="text" id="folderPath" value="/Users/sunmin/project/LLM-RAG_test/data/developer_reports" placeholder="개발자 JSON 파일 폴더 경로">
+            </div>
+            <button onclick="reingestData()">데이터 재수집</button>
+            <div id="reingestResult"></div>
+        </div>
+
+        <!-- 3. 개발자 검색 -->
+        <div class="card">
+            <h2>3. 개발자 검색 (순수 벡터 유사도)</h2>
+            <div class="input-group">
+                <label>프로젝트 ID</label>
+                <input type="number" id="searchProjectId" value="1" min="1">
+            </div>
+            <div class="input-group">
+                <label>검색 결과 수 (top_k)</label>
+                <input type="number" id="topK" value="5" min="1" max="20">
+            </div>
+            <div class="input-group">
+                <label>유사도 임계값 (similarity_threshold)</label>
+                <div class="slider-container">
+                    <input type="range" id="threshold" min="0" max="1" step="0.05" value="0.3" oninput="updateThresholdValue()">
+                    <span class="slider-value" id="thresholdValue">0.30</span>
+                </div>
+            </div>
+            <button onclick="searchDevelopers()">개발자 검색</button>
+            <div id="searchResult"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8000';
+        let currentProjectId = null;
+
+        function updateThresholdValue() {
+            const threshold = document.getElementById('threshold').value;
+            document.getElementById('thresholdValue').textContent = parseFloat(threshold).toFixed(2);
+        }
+
+        function showLoading(elementId) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = '<div class="result info">처리 중...<span class="loading"></span></div>';
+        }
+
+        function showSuccess(elementId, message, data = null) {
+            const element = document.getElementById(elementId);
+            let content = message;
+            if (data) {
+                content += '\n\n' + JSON.stringify(data, null, 2);
+            }
+            element.innerHTML = `<div class="result success">${content}</div>`;
+        }
+
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="result error">오류: ${message}</div>`;
+        }
+
+        async function createProject() {
+            showLoading('createProjectResult');
+
+            const name = document.getElementById('projectName').value;
+            const description = document.getElementById('projectDescription').value;
+            const duration = parseInt(document.getElementById('projectDuration').value);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/v1/projects/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name,
+                        description,
+                        expected_duration_months: duration
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${await response.text()}`);
+                }
+
+                const data = await response.json();
+                currentProjectId = data.id;
+                document.getElementById('searchProjectId').value = data.id;
+
+                showSuccess('createProjectResult', `✅ 프로젝트 생성 완료!\n프로젝트 ID: ${data.id}`, data);
+            } catch (error) {
+                showError('createProjectResult', error.message);
+            }
+        }
+
+        async function reingestData() {
+            showLoading('reingestResult');
+
+            const folderPath = document.getElementById('folderPath').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/v1/reports/ingest`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ folder_path: folderPath })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${await response.text()}`);
+                }
+
+                const data = await response.json();
+                showSuccess('reingestResult', `✅ 데이터 재수집 완료!\n성공: ${data.processed_count}개\n실패: ${data.failed_count}개`, data);
+            } catch (error) {
+                showError('reingestResult', error.message);
+            }
+        }
+
+        async function searchDevelopers() {
+            showLoading('searchResult');
+
+            const projectId = parseInt(document.getElementById('searchProjectId').value);
+            const topK = parseInt(document.getElementById('topK').value);
+            const threshold = parseFloat(document.getElementById('threshold').value);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/v1/recommendations/search`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        project_id: projectId,
+                        top_k: topK,
+                        similarity_threshold: threshold
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${await response.text()}`);
+                }
+
+                const data = await response.json();
+                displaySearchResults(data);
+            } catch (error) {
+                showError('searchResult', error.message);
+            }
+        }
+
+        function displaySearchResults(data) {
+            const element = document.getElementById('searchResult');
+
+            if (data.total_results === 0) {
+                element.innerHTML = '<div class="result info">검색 결과가 없습니다. 유사도 임계값을 낮춰보세요.</div>';
+                return;
+            }
+
+            let html = '<div class="result success">';
+
+            // 프로젝트 정보
+            html += '<div class="project-info">';
+            html += `<strong>프로젝트:</strong> ${data.project_info.name}<br>`;
+            html += `<strong>설명:</strong> ${data.project_info.description}<br>`;
+            html += `<strong>예상 기간:</strong> ${data.project_info.expected_duration_months}개월`;
+            html += '</div>';
+
+            html += `<strong>총 ${data.total_results}명의 개발자를 찾았습니다</strong><br><br>`;
+
+            // 개발자 목록
+            data.results.forEach((result, index) => {
+                html += '<div class="developer-card">';
+                html += `<h3>${index + 1}. ${result.raw_data.profile?.name || result.user_id}</h3>`;
+                html += `<span class="score">유사도: ${(result.similarity_score * 100).toFixed(1)}%</span><br><br>`;
+
+                // 프로젝트 정보
+                if (result.raw_data.project_info) {
+                    html += `<strong>프로젝트:</strong> ${result.raw_data.project_info.name}<br>`;
+                    html += `<strong>요약:</strong> ${result.raw_data.project_info.summary}<br>`;
+                }
+
+                // 핵심 구현
+                if (result.raw_data.key_implementations && result.raw_data.key_implementations.length > 0) {
+                    html += '<br><strong>핵심 구현:</strong><br>';
+                    result.raw_data.key_implementations.forEach(impl => {
+                        html += `• ${impl.title}: ${impl.description}<br>`;
+                    });
+                }
+
+                // AI 평가
+                if (result.raw_data.ai_evaluation) {
+                    html += `<br><strong>AI 평가:</strong> ${result.raw_data.ai_evaluation.overall_assessment}`;
+                }
+
+                html += '</div>';
+            });
+
+            html += '</div>';
+            element.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
