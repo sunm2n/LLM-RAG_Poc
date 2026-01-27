@@ -54,6 +54,17 @@ class DeveloperReportData(BaseModel):
         from_attributes = True
 
 
+class ProjectData(BaseModel):
+    """Project data structure for validation."""
+    name: str
+    description: str
+    expected_duration_months: Optional[int] = None
+
+    class Config:
+        """Pydantic configuration."""
+        from_attributes = True
+
+
 # SQLAlchemy model for database table
 
 class DeveloperReport(Base):
@@ -83,6 +94,40 @@ class DeveloperReport(Base):
             "id": self.id,
             "user_id": self.user_id,
             "raw_data": self.raw_data,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
+        }
+
+
+class Project(Base):
+    """Project database model with vector embedding."""
+
+    __tablename__ = "projects"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(200), nullable=False)
+    description = Column(Text, nullable=False)
+    expected_duration_months = Column(Integer, nullable=True)
+    embedding = Column(Vector(1536), nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+    updated_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False
+    )
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Convert model to dictionary."""
+        return {
+            "id": self.id,
+            "name": self.name,
+            "description": self.description,
+            "expected_duration_months": self.expected_duration_months,
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }

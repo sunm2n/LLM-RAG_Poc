@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.config.database import get_db
 from app.repositories.developer_repository import DeveloperRepository
+from app.repositories.project_repository import ProjectRepository
 from app.services.recommendation_service import RecommendationService
 from app.models.schemas import (
     RecommendationRequest,
@@ -19,9 +20,10 @@ router = APIRouter(prefix="/api/v1/recommendations", tags=["recommendations"])
 def get_recommendation_service(
     db: Session = Depends(get_db)
 ) -> RecommendationService:
-    """Dependency to get recommendation service."""
-    repository = DeveloperRepository(db)
-    return RecommendationService(repository)
+    """Dependency to get recommendation service with both repositories."""
+    dev_repository = DeveloperRepository(db)
+    project_repository = ProjectRepository(db)
+    return RecommendationService(dev_repository, project_repository)
 
 
 @router.post("/search", response_model=RecommendationResponse)
@@ -30,44 +32,44 @@ async def search_developers(
     service: RecommendationService = Depends(get_recommendation_service)
 ):
     """
-    Search for developers matching project requirements.
+    Search for developers matching a project using pure vector similarity.
 
-    Two-stage hybrid search:
-    1. SQL filtering: Hard requirements (languages, frameworks, databases, duration)
-    2. Vector ranking: Semantic similarity to project description
+    Pure vector search strategy:
+    - Uses pre-computed project embedding for search
+    - No SQL filtering (tech stack matching handled by Spring server)
+    - Returns developers ranked by domain/experience similarity only
 
     Args:
-        request: Recommendation request with project requirements
+        request: Recommendation request with project_id
         service: Recommendation service (injected)
 
     Returns:
-        Recommendation response with ranked developers and matched skills
+        Recommendation response with ranked developers (no matched_skills)
 
     Example:
         ```json
         {
-          "project_description": "금융 결제 시스템 개발. 외부 API 연동 경험 필요.",
-          "required_languages": ["Java 17"],
-          "required_frameworks": ["Spring Boot 3.2"],
-          "required_databases": ["PostgreSQL"],
-          "min_duration_months": 3,
-          "top_k": 5
+          "project_id": 1,
+          "top_k": 5,
+          "similarity_threshold": 0.7
         }
         ```
     """
     try:
-        result = service.search_developers(
-            project_description=request.project_description,
-            required_languages=request.required_languages,
-            required_frameworks=request.required_frameworks,
-            required_databases=request.required_databases,
-            min_duration_months=request.min_duration_months,
+        result = service.search_developers_by_project(
+            project_id=request.project_id,
             top_k=request.top_k,
             similarity_threshold=request.similarity_threshold,
         )
 
         return RecommendationResponse(**result)
 
+    except ValueError as e:
+        logger.error(f"Validation error: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(e)
+        )
     except Exception as e:
         logger.error(f"Error searching developers: {str(e)}")
         raise HTTPException(
