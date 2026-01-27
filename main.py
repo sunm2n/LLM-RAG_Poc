@@ -3,9 +3,10 @@ import logging
 from datetime import datetime
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.config.settings import settings
-from app.routers import reports, recommendations
+from app.routers import reports, recommendations, projects
 from app.models.schemas import HealthResponse
 
 # Configure logging
@@ -37,6 +38,10 @@ app.add_middleware(
 # Include routers
 app.include_router(reports.router)
 app.include_router(recommendations.router)
+app.include_router(projects.router)
+
+# Mount static files
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
 @app.get("/", tags=["root"])

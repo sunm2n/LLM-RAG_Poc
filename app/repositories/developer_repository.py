@@ -124,7 +124,12 @@ class DeveloperRepository:
         similarity_threshold: float = 0.7,
     ) -> List[Dict[str, Any]]:
         """
+        DEPRECATED: Use vector_search() instead.
+
         Perform hybrid search: SQL filtering + vector similarity ranking.
+
+        This method is deprecated in favor of pure vector search (vector_search()).
+        Tech stack matching should be handled by rule-based logic in the application layer.
 
         Two-stage strategy:
         1. Stage 1 (SQL Filter): Filter by hard requirements using JSONB operators
@@ -142,6 +147,10 @@ class DeveloperRepository:
         Returns:
             List of dicts with keys: id, user_id, raw_data, similarity_score
         """
+        logger.warning(
+            "hybrid_search() is deprecated. Use vector_search() instead. "
+            "Tech stack matching should be handled in the application layer."
+        )
         # Build WHERE clauses
         where_clauses = []
         params = {
@@ -227,6 +236,75 @@ class DeveloperRepository:
 
         except Exception as e:
             logger.error(f"Error in hybrid_search: {str(e)}")
+            raise
+
+    def vector_search(
+        self,
+        query_embedding: List[float],
+        top_k: int = 5,
+        similarity_threshold: float = 0.7,
+    ) -> List[Dict[str, Any]]:
+        """
+        Perform pure vector similarity search without SQL filtering.
+
+        This method only uses vector similarity for ranking, without any
+        tech stack or duration filtering. Tech stack matching is handled
+        by rule-based logic in the Spring server.
+
+        Args:
+            query_embedding: Query embedding vector
+            top_k: Number of top results to return
+            similarity_threshold: Minimum similarity score (0-1)
+
+        Returns:
+            List of dicts with keys: id, user_id, raw_data, similarity_score
+        """
+        params = {
+            "query_embedding": query_embedding,
+            "top_k": top_k,
+            "similarity_threshold": similarity_threshold,
+        }
+
+        # Pure vector search query (no SQL filters)
+        query_sql = """
+        SELECT
+            id,
+            user_id,
+            raw_data,
+            created_at,
+            updated_at,
+            1 - (embedding <=> CAST(:query_embedding AS vector)) AS similarity_score
+        FROM developer_reports
+        WHERE (1 - (embedding <=> CAST(:query_embedding AS vector))) >= :similarity_threshold
+        ORDER BY embedding <=> CAST(:query_embedding AS vector)
+        LIMIT :top_k
+        """
+
+        try:
+            result = self.db.execute(text(query_sql), params)
+            rows = result.fetchall()
+
+            # Convert to list of dicts
+            results = []
+            for row in rows:
+                results.append({
+                    "id": row[0],
+                    "user_id": row[1],
+                    "raw_data": row[2],
+                    "created_at": row[3],
+                    "updated_at": row[4],
+                    "similarity_score": float(row[5]),
+                })
+
+            logger.info(
+                f"Vector search returned {len(results)} results "
+                f"(threshold: {similarity_threshold}, top_k: {top_k})"
+            )
+
+            return results
+
+        except Exception as e:
+            logger.error(f"Error in vector_search: {str(e)}")
             raise
 
     def count(self) -> int:

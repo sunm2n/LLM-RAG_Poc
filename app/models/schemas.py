@@ -15,26 +15,11 @@ class IngestRequest(BaseModel):
 
 
 class RecommendationRequest(BaseModel):
-    """Request for searching developers by project requirements."""
-    project_description: str = Field(
+    """Request for searching developers by project ID (pure vector search)."""
+    project_id: int = Field(
         ...,
-        description="Natural language description of the project requirements"
-    )
-    required_languages: Optional[List[str]] = Field(
-        default=None,
-        description="Required programming languages"
-    )
-    required_frameworks: Optional[List[str]] = Field(
-        default=None,
-        description="Required frameworks"
-    )
-    required_databases: Optional[List[str]] = Field(
-        default=None,
-        description="Required databases"
-    )
-    min_duration_months: Optional[int] = Field(
-        default=None,
-        description="Minimum project duration in months"
+        description="Project ID to search developers for",
+        ge=1
     )
     top_k: int = Field(
         default=5,
@@ -72,34 +57,21 @@ class DeveloperReportResponse(BaseModel):
 
 
 class SearchResultItem(BaseModel):
-    """Single search result item."""
+    """Single search result item (pure vector search, no matched_skills)."""
     user_id: str
     similarity_score: float = Field(
         description="Cosine similarity score (0-1, higher is better)"
     )
     raw_data: Dict[str, Any]
-    matched_skills: List[str] = Field(
-        default_factory=list,
-        description="Skills that matched the requirements"
-    )
-
-
-class QueryInfo(BaseModel):
-    """Information about the search query."""
-    query_text: str
-    required_languages: Optional[List[str]] = None
-    required_frameworks: Optional[List[str]] = None
-    required_databases: Optional[List[str]] = None
-    min_duration_months: Optional[int] = None
-    top_k: int
-    similarity_threshold: float
 
 
 class RecommendationResponse(BaseModel):
-    """Response from recommendation search."""
+    """Response from recommendation search (pure vector search)."""
     total_results: int
     results: List[SearchResultItem]
-    query_info: QueryInfo
+    project_info: Dict[str, Any] = Field(
+        description="Information about the project used for search"
+    )
 
 
 class HealthResponse(BaseModel):
@@ -108,3 +80,66 @@ class HealthResponse(BaseModel):
     app_name: str
     version: str
     timestamp: datetime
+
+
+# Project schemas
+
+class CreateProjectRequest(BaseModel):
+    """Request for creating a new project."""
+    name: str = Field(
+        ...,
+        description="Project name",
+        min_length=1,
+        max_length=200
+    )
+    description: str = Field(
+        ...,
+        description="Project description",
+        min_length=1
+    )
+    expected_duration_months: Optional[int] = Field(
+        default=None,
+        description="Expected project duration in months",
+        ge=1
+    )
+
+
+class UpdateProjectRequest(BaseModel):
+    """Request for updating a project."""
+    name: Optional[str] = Field(
+        default=None,
+        description="New project name",
+        min_length=1,
+        max_length=200
+    )
+    description: Optional[str] = Field(
+        default=None,
+        description="New project description",
+        min_length=1
+    )
+    expected_duration_months: Optional[int] = Field(
+        default=None,
+        description="New expected duration in months",
+        ge=1
+    )
+
+
+class ProjectResponse(BaseModel):
+    """Response containing a single project."""
+    id: int
+    name: str
+    description: str
+    expected_duration_months: Optional[int]
+    created_at: datetime
+    updated_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+class ProjectListResponse(BaseModel):
+    """Response containing a list of projects."""
+    total: int
+    projects: List[ProjectResponse]
+    skip: int
+    limit: int
